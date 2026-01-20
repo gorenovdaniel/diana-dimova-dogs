@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Кучешки наръчник • Породи, грижа и осиновяване</title>
+  <meta name="description" content="Мини сайт за кучета: породи, грижа, съвети и осиновяване.">
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1733;
+      --text:#eaf0ff;
+      --muted:#b7c2e6;
+      --line:rgba(255,255,255,.10);
+      --accent:#8b5cf6;
+      --accent2:#22c55e;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 20% 0%, rgba(139,92,246,.28), transparent 55%),
+        radial-gradient(700px 500px at 90% 10%, rgba(34,197,94,.18), transparent 60%),
+        radial-gradient(800px 600px at 50% 100%, rgba(59,130,246,.14), transparent 55%),
+        var(--bg);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 16px; border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      box-shadow: var(--shadow);
+      transition:.2s ease;
+      backdrop-filter: blur(10px);
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.10)}
+    .btn.primary{
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #3b82f6);
+    }
+    .tag{
+      display:inline-flex; align-items:center;
+      padding:6px 10px; border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    /* NAV */
+    header{
+      position:sticky; top:0; z-index:50;
+      border-bottom:1px solid var(--line);
+      background: rgba(11,16,32,.72);
+      backdrop-filter: blur(14px);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      height:64px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 8px 22px rgba(139,92,246,.28);
+    }
+    nav ul{list-style:none; padding:0; margin:0; display:flex; gap:12px; align-items:center}
+    nav a.link{
+      padding:10px 12px; border-radius:12px;
+      color:var(--muted);
+      border:1px solid transparent;
+      transition:.2s ease;
+    }
+    nav a.link:hover{color:var(--text); border-color:var(--line); background:rgba(255,255,255,.06)}
+    .nav-right{display:flex; align-items:center; gap:10px}
+
+    /* Dropdown */
+    .dropdown{position:relative}
+    .dropbtn{
+      cursor:pointer;
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 12px; border-radius:12px;
+      color:var(--muted);
+      background:transparent;
+      border:1px solid transparent;
+      transition:.2s ease;
+      font:inherit;
+    }
+    .dropbtn:hover{color:var(--text); border-color:var(--line); background:rgba(255,255,255,.06)}
+    .menu{
+      position:absolute; top:46px; left:0;
+      min-width:240px;
+      background: rgba(15,23,51,.92);
+      border:1px solid var(--line);
+      border-radius:16px;
+      box-shadow: var(--shadow);
+      padding:8px;
+      display:none;
+      backdrop-filter: blur(12px);
+    }
+    .menu a{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:10px 12px;
+      border-radius:12px;
+      color:var(--muted);
+    }
+    .menu a:hover{background:rgba(255,255,255,.08); color:var(--text)}
+    .menu small{opacity:.8}
+    .dropdown.open .menu{display:block}
+
+    /* Mobile */
+    .hamb{display:none}
+    .mobile-panel{display:none; padding:14px 0 18px}
+    .mobile-panel a{display:block; padding:10px 12px; border-radius:12px; color:var(--muted)}
+    .mobile-panel a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+
+    /* HERO */
+    .hero{padding:54px 0 24px}
+    .hero-grid{
+      display:grid; grid-template-columns: 1.05fr .95fr; gap:18px;
+      align-items:stretch;
+    }
+    .card{
+      background: rgba(15,23,51,.70);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(12px);
+    }
+    .hero-left{padding:28px}
+    h1{margin:0 0 12px; font-size: clamp(28px, 4vw, 44px); line-height:1.12}
+    .lead{color:var(--muted); font-size:16px; margin:0 0 18px}
+    .cta{display:flex; gap:12px; flex-wrap:wrap}
+    .stats{
+      display:grid; grid-template-columns: repeat(3,1fr);
+      gap:12px; margin-top:18px
+    }
+    .stat{
+      padding:14px; border-radius:16px;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color:var(--muted); font-size:12px}
+    .hero-right{position:relative}
+    .hero-img{
+      height:100%;
+      min-height: 280px;
+      background:
+        linear-gradient(180deg, rgba(11,16,32,.0), rgba(11,16,32,.55)),
+        url("https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1600&q=80");
+      background-size:cover;
+      background-position:center;
+    }
+    .badge{
+      position:absolute; left:16px; top:16px;
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+
+    /* Sections */
+    section{padding:22px 0}
+    .section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:0 0 12px}
+    .section-title h2{margin:0; font-size:22px}
+    .section-title p{margin:0; color:var(--muted); font-size:13px}
+
+    .grid-3{display:grid; grid-template-columns: repeat(3,1fr); gap:14px}
+    .info{
+      padding:16px;
+    }
+    .info h3{margin:2px 0 8px; font-size:16px}
+    .info p{margin:0; color:var(--muted); font-size:14px}
+
+    /* Gallery */
+    .gallery{
+      display:grid; grid-template-columns: repeat(4,1fr); gap:12px;
+    }
+    .ph{
+      aspect-ratio: 4/3;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      overflow:hidden;
+      background:#0a0f1f;
+      position:relative;
+      box-shadow: var(--shadow);
+    }
+    .ph img{width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02); transition:.25s ease}
+    .ph:hover img{transform:scale(1.07)}
+    .ph span{
+      position:absolute; left:10px; bottom:10px;
+      font-size:12px; color:var(--text);
+      padding:6px 10px; border-radius:999px;
+      background: rgba(11,16,32,.62);
+      border:1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+    }
+
+    /* FAQ */
+    details{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,.05);
+    }
+    details + details{margin-top:10px}
+    summary{cursor:pointer; font-weight:650}
+    details p{margin:10px 0 0; color:var(--muted)}
+
+    /* Footer */
+    footer{padding:22px 0 40px; color:var(--muted); font-size:13px}
+    .foot{
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      border-top:1px solid var(--line);
+      padding-top:18px;
+    }
+
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns: 1fr; }
+      .grid-3{grid-template-columns: 1fr}
+      .gallery{grid-template-columns: repeat(2,1fr)}
+      nav ul{display:none}
+      .hamb{display:inline-flex}
+      .mobile-panel.open{display:block}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="logo" aria-hidden="true"></span>
+      <span>Кучешки наръчник</span>
+    </a>
+
+    <nav aria-label="Основна навигация">
+      <ul>
+        <li><a class="link" href="#grija">Грижа</a></li>
+        <li class="dropdown" id="breedsDrop">
+          <button class="dropbtn" type="button" aria-haspopup="true" aria-expanded="false">
+            Породи ▾
+          </button>
+          <div class="menu" role="menu" aria-label="Породи">
+            <a href="#labrador" role="menuitem">Лабрадор <small>семеен</small></a>
+            <a href="#shiba" role="menuitem">Шиба ину <small>енергичен</small></a>
+            <a href="#border" role="menuitem">Бордър коли <small>умен</small></a>
+          </div>
+        </li>
+        <li><a class="link" href="#galeria">Снимки</a></li>
+        <li><a class="link" href="#osinqvane">Осиновяване</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <a class="btn" href="#faq">FAQ</a>
+      <button class="btn hamb" id="hamb" type="button" aria-label="Отвори меню">☰</button>
+    </div>
+  </div>
+
+  <div class="wrap mobile-panel" id="mobilePanel" aria-label="Мобилно меню">
+    <a href="#grija">Грижа</a>
+    <a href="#labrador">Лабрадор</a>
+    <a href="#shiba">Шиба ину</a>
+    <a href="#border">Бордър коли</a>
+    <a href="#galeria">Снимки</a>
+    <a href="#osinqvane">Осиновяване</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="card hero-left">
+        <div class="tag">🐾 мини сайт • едностраничен • мобилен</div>
+        <h1>Породи, грижа и осиновяване — <br/>всичко за кучета на едно място</h1>
+        <p class="lead">
+          Лесен наръчник за начинаещи: как да избереш порода, базова грижа, и как да помогнеш на куче да намери дом.
+        </p>
+
+        <div class="cta">
+          <a class="btn primary" href="#osinqvane">Виж осиновяване</a>
+          <a class="btn" href="#galeria">Галерия</a>
+        </div>
+
+        <div class="stats" aria-label="Бързи факти">
+          <div class="stat"><b>3</b><span>примерни породи</span></div>
+          <div class="stat"><b>6</b><span>съвета за грижа</span></div>
+          <div class="stat"><b>4</b><span>FAQ въпроса</span></div>
+        </div>
+      </div>
+
+      <div class="card hero-right">
+        <div class="badge">
+          <span class="tag">✨ естетика</span>
+          <span class="tag">📱 responsive</span>
+          <span class="tag">⬇ dropdown</span>
+        </div>
+        <div class="hero-img" role="img" aria-label="Снимка на куче"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="grija">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Базова грижа</h2>
+        <p>6 неща, които правят чудеса</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card info">
+          <h3>Храна и режим</h3>
+          <p>Дръж фиксирани часове и не прекалявай с лакомства. Водата винаги да е достъпна.</p>
+        </div>
+        <div class="card info">
+          <h3>Разходка + игра</h3>
+          <p>Поне 2 разходки дневно. Кратки игри за мозъка са супер при умни породи.</p>
+        </div>
+        <div class="card info">
+          <h3>Ветеринар</h3>
+          <p>Профилактика: ваксини, обезпаразитяване и прегледи. По-евтино е от лечение.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="breeds">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Породи (примерни профили)</h2>
+        <p>Скролни от менюто „Породи“ или тук</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card info" id="labrador">
+          <h3>Лабрадор</h3>
+          <p>Супер социален, обича хора и е идеален за семейства. Иска движение и внимателна диета.</p>
+        </div>
+        <div class="card info" id="shiba">
+          <h3>Шиба ину</h3>
+          <p>Независим и енергичен. Обучението трябва да е с търпение и ясни правила.</p>
+        </div>
+        <div class="card info" id="border">
+          <h3>Бордър коли</h3>
+          <p>Много умен — нуждае се от занимания, иначе си „намира работа“. Перфектен за спорт.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Снимки</h2>
+        <p>Галерия с hover ефект</p>
+      </div>
+
+      <div class="gallery" aria-label="Галерия">
+        <a class="ph" href="#osinqvane" title="Осиновяване">
+          <img alt="Куче 1" src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=1200&q=80">
+          <span>приятел</span>
+        </a>
+        <div class="ph">
+          <img alt="Куче 2" src="https://images.unsplash.com/photo-1507149833265-60c372daea22?auto=format&fit=crop&w=1200&q=80">
+          <span>разходка</span>
+        </div>
+        <div class="ph">
+          <img alt="Куче 3" src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=80">
+          <span>игра</span>
+        </div>
+        <div class="ph">
+          <img alt="Куче 4" src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1200&q=80">
+          <span>усмивка</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="osinqvane">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>Осиновяване</h2>
+        <p>Малък „блок“ като за кампания</p>
+      </div>
+
+      <div class="card" style="padding:18px">
+        <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between">
+          <div>
+            <div class="tag">💚 Дай дом</div>
+            <h3 style="margin:10px 0 6px">Осинови, не купувай</h3>
+            <p style="margin:0; color:var(--muted); max-width: 64ch">
+              Ако имаш време и желание — приютите и организациите имат кучета, които чакат своя човек.
+              Започни с посещение, разходка и разговор.
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn primary" href="#faq">Как става?</a>
+            <a class="btn" href="#top">Към началото</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>FAQ (падащи въпроси)</h2>
+        <p>Това са „dropdown“-и тип акордеон</p>
+      </div>
+
+      <details>
+        <summary>Колко време отнема адаптацията на куче в нов дом?</summary>
+        <p>Често 2–6 седмици. Важни са рутина, спокойствие и постепенна социализация.</p>
+      </details>
+      <details>
+        <summary>Как да избера порода?</summary>
+        <p>Гледай енергията, времето за разходки, размер и характер. По-добре „подходящо“ отколкото „модно“.</p>
+      </details>
+      <details>
+        <summary>Какво да подготвя за първия ден?</summary>
+        <p>Купички, храна, каишка/нашийник, легло, играчка и тихо място. Без много гости в началото.</p>
+      </details>
+      <details>
+        <summary>Как да обучавам?</summary>
+        <p>Кратки тренировки (5–10 мин), награди и постоянство. Без крясъци — работи по-зле.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© <span id="y"></span> Кучешки наръчник • demo сайт</div>
+      <div>Направено с ❤️ • HTML/CSS/JS</div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // Year in footer
+  document.getElementById("y").textContent = new Date().getFullYear();
+
+  // Dropdown logic
+  const drop = document.getElementById("breedsDrop");
+  const btn = drop.querySelector(".dropbtn");
+  btn.addEventListener("click", () => {
+    const isOpen = drop.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(isOpen));
+  });
+  document.addEventListener("click", (e) => {
+    if (!drop.contains(e.target)) {
+      drop.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Mobile panel
+  const hamb = document.getElementById("hamb");
+  const panel = document.getElementById("mobilePanel");
+  hamb.addEventListener("click", () => {
+    panel.classList.toggle("open");
+  });
+  panel.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", ()=> panel.classList.remove("open"));
+  });
+</script>
+</body>
+</html>
